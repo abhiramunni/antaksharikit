@@ -197,3 +197,43 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 46px;colo
       <div class="stageBulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="turnBanner">
         <div id="turnText">Team Sur, you are up</div>
+        <span id="themeChip">Open round — any song counts</span>
+      </div>
+      <div class="discWrap"><div class="disc">
+        <svg width="216" height="216" viewBox="0 0 216 216" aria-hidden="true">
+          <circle class="ringBg" cx="108" cy="108" r="98"></circle>
+          <circle class="ringFg" id="ringFg" cx="108" cy="108" r="98"></circle>
+        </svg>
+        <div id="bigLetter">M</div>
+      </div></div>
+      <div id="timerText">0:45</div>
+      <p class="stageMsg" id="stageMsg">Press start when the team is ready. The clock is fair for everyone.</p>
+      <div class="songRow">
+        <input id="songInput" type="text" placeholder="Song they sang — e.g. Mere Sapno Ki Rani" autocomplete="off">
+        <button class="btn" id="sangBtn" type="button">Sang it! +10</button>
+      </div>
+      <div id="hintBox" hidden></div>
+      <div class="stageBtns">
+        <button class="btn small" id="timerBtn" type="button">Start clock</button>
+        <button class="btn small ghost" id="hintBtn" type="button">Hint (song counts 5)</button>
+        <button class="btn small ghost" id="passBtn" type="button">Pass turn</button>
+        <button class="btn small ghost" id="spinBtn" type="button">Spin a new letter</button>
+        <button class="btn small ghost" id="undoBtn" type="button">Undo</button>
+      </div>
+      <div class="pods" id="pods"></div>
+      <div id="winnerBanner" hidden>
+        <div id="winnerText">Team Sur wins the night</div>
+        <p style="color:#f0dcba;margin:8px 0 16px">First to the target score. Losers make the chai — that is the real house rule.</p>
+        <button class="btn" id="rematchBtn" type="button">Rematch — reset scores</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Match setup</h3>
+        <p class="helper">Change anything before or between rounds. Scores and the match are saved on this device, so a refresh never kills the game.</p>
+        <label class="f">How many teams?</label>
+        <div class="seg" id="teamCountSeg">
+          <button type="button" data-n="2">2 teams</button>
+          <button type="button" data-n="3">3 teams</button>
+          <button type="button" data-n="4">4 teams</button>
