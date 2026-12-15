@@ -277,3 +277,43 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 46px;colo
       <h3 id="bankTitle">Songs starting with M</h3>
       <ul id="bankList"></ul>
       <p class="helper" style="margin-top:10px">These are only starters. Any real song in any language your group agrees on counts — Hindi, Malayalam, Tamil, English, your grandmother's favourite.</p>
+    </div>
+  </section>
+
+  <section id="themes">
+    <p class="kicker">Theme rounds</p>
+    <h2>Same letter, extra spice</h2>
+    <p class="lede">Tap a theme to switch the whole match to it. The letter rule still applies — the song must also fit the theme. Tap the active theme again to go back to an open round.</p>
+    <div class="themeGrid" id="themeGrid"></div>
+  </section>
+
+  <div class="flatWrap">
+    <img class="flatlayImg" src="antaksharikit-flatlay.webp" alt="Vintage microphone, vinyl records and a song notebook" onerror="this.style.display='none'">
+    <div class="flatCap"><b>The host's corner</b><p style="color:#f0dcba">One phone in the middle, chai on the side, and the loudest uncle on score duty — except the app does the scoring now.</p></div>
+  </div>
+
+  <section id="guides">
+    <p class="kicker">Rules &amp; hosting</p>
+    <h2>Play it fair, keep it fun</h2>
+    <p class="lede">Six plain answers for the arguments every antakshari night eventually has.</p>
+    <div id="guideList"></div>
+  </section>
+
+  <footer>
+    <p><b>AntakshariKit</b> — a free, single-file web app. No signup, no backend; your match lives only in this browser's local storage.</p>
+    <div class="footBtns">
+      <button class="btn small ghost" id="eraseBtn" type="button">Erase everything saved</button>
+    </div>
+    <p class="helper" id="eraseMsg">Erasing removes team names, scores, the match log and your match-win count from this device.</p>
+  </footer>
+</main>
+
+<div id="coach" hidden>
+  <div id="coachTitle">Tip 1 of 3 — The disc is the boss</div>
+  <p id="coachText"></p>
+  <div class="coachRow">
+    <div id="coachDots"><i></i><i></i><i></i></div>
+    <div>
+      <button class="btn small ghost" id="coachSkip" type="button" style="color:#faf3e7;border-color:rgba(250,243,231,.5)">Skip</button>
+      <button class="btn small" id="coachNext" type="button">Next tip</button>
+    </div>
