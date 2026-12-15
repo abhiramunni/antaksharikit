@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AntakshariKit — The Song-Chain Game, Hosted Beautifully</title>
+<meta name="description" content="Host a proper antakshari anywhere: team scores, a spinning letter disc, a fair countdown, starter-song hints for every letter and theme rounds. No signup, saved on your device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf3e7;--paper2:#f3e7d3;--ink:#2b1a10;--muted:#7a5c44;--bronze:#a9712f;--amber:#e8a33d;--terra:#c05a2e;--rust:#9c3d1e;--card:#fffaf0;--line:#e2cfb2;--good:#5c7a3a;--stage:#241207;--shadow:0 18px 44px rgba(80,45,15,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.08}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:54px 0 8px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--terra)}
+h2{font-size:clamp(30px,5vw,44px);font-weight:900;margin:8px 0 10px}
+.lede{color:var(--muted);max-width:640px}
+.helper{font-size:13.5px;color:var(--muted)}
+/* intro */
+#intro{position:fixed;inset:0;z-index:90;background:radial-gradient(900px 600px at 50% 28%,#57300f,#1d1007 72%);color:#faf3e7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;transition:opacity .6s,visibility .6s;padding:24px;overflow:hidden}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.bulbRow{display:flex;gap:14px}
+.bulbRow i{width:13px;height:13px;border-radius:50%;background:var(--amber);box-shadow:0 0 18px 4px rgba(232,163,61,.75);animation:chase 1s infinite alternate}
+.bulbRow i:nth-child(even){animation-delay:.5s;background:#f6c97b}
+@keyframes chase{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+#introTitle{font-size:clamp(40px,9vw,80px);font-weight:900;letter-spacing:-.02em;animation:rise .9s .25s ease both}
+#introTitle span{display:inline-block;animation:rise .8s ease both}
+#introSub{color:#e9d3ae;max-width:480px;animation:rise .9s .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.introBar{width:min(320px,70vw);height:5px;border-radius:99px;background:rgba(250,243,231,.2);overflow:hidden}
+.introBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));animation:fill 3.6s linear forwards}
