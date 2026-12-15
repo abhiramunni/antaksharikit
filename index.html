@@ -357,3 +357,43 @@ var THEMES=[
 {name:"Rain & Monsoon",desc:"Every song must mention rain, clouds, saawan or getting drenched.",ex:"Sawan Aaya Hai, Bheegi Bheegi Raaton Mein"},
 {name:"Love Songs",desc:"Romance only — first love, lost love, or love that refuses to leave.",ex:"Tum Hi Ho, Lag Jaa Gale, Kabira"},
 {name:"Dance Floor",desc:"If nobody can dance to it, it does not count. Clapping is mandatory.",ex:"Bole Chudiyan, London Thumakda, Jai Ho"},
+{name:"Malayalam Favourites",desc:"Malayalam songs only. Transliterated titles are fine — sing it how your family sings it.",ex:"Old melodies to new film hits"},
+{name:"Travel & Roads",desc:"Journeys, roads, trains, monsoon drives and coming home.",ex:"Zindagi Ek Safar, Chalte Chalte, Ilahi"}];
+var GUIDES=[
+["How does antakshari actually work?","One team sings a song starting with the letter on the disc — at least two proper lines, not just the title. The last letter of that song's title becomes the next team's starting letter, and the turn passes on. First team to the target score wins the match."],
+["How does scoring work here?","A song sung without help scores 10 points. If you use the Hint button, the song scores 5 — help is allowed, it just costs. Passing scores nothing and hands the same letter to the next team. If every team passes on the same letter, the app spins a fresh one so the game never dies."],
+["What about impossible letters like X and Q?","X is treated as a free letter: sing anything. Q has a few real songs in the bank, and most families allow a spin if a team is truly stuck — that is what the Spin button is for. Agree before the match whether spins are free or cost a turn."],
+["How do we keep kids and elders in the game?","Use the 90-second clock, allow the Hint without shame, and pick the Old Gold or Open round so every generation has songs. A good house rule: anyone may hum the tune to help their team, but the team must still sing the words."],
+["What if two teams disagree about a song?","The host decides, quickly and finally — the game matters more than the point. Two quick tests settle most fights: can the team sing two real lines, and has the same song already been sung this match? The match log above answers the second one."],
+["Fun variations to try","Theme rounds (above) are the easiest twist. Others families love: actor rounds where every song must be from one actor's films, word rounds where the next song must contain a given word, and the dreaded reverse round where you sing from the first letter backwards."]];
+var KEY="antaksharikit-v1";
+var DEFAULTS={teams:[{name:"Team Sur",score:0},{name:"Team Taal",score:0}],turn:0,letter:"M",theme:0,timerSecs:45,target:100,log:[],passStreak:0,matchesWon:0,over:false,coachSeen:false,seen:false};
+var S=load();
+var hintUsed=false,hintIdx=0,pendingAccept="",timeLeft=S.timerSecs,timerId=null,undoStack=[];
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);var d=JSON.parse(JSON.stringify(DEFAULTS));for(var k in d){if(p[k]!==undefined)d[k]=p[k]}return d}}catch(e){}return JSON.parse(JSON.stringify(DEFAULTS))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function msg(t){$("#stageMsg").textContent=t}
+function snapshot(){undoStack.push(JSON.stringify({teams:S.teams,turn:S.turn,letter:S.letter,log:S.log,passStreak:S.passStreak,over:S.over}));if(undoStack.length>30)undoStack.shift()}
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function ring(){var c=2*Math.PI*98;var r=$("#ringFg");r.style.strokeDasharray=c;r.style.strokeDashoffset=c*(1-timeLeft/S.timerSecs);$("#timerText").textContent=fmt(timeLeft);$("#timerText").className=timeLeft<=10&&timerId?"low":"";$("#timerText").id="timerText"}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}$("#timerBtn").textContent="Start clock";ring()}
+function resetTimer(){stopTimer();timeLeft=S.timerSecs;ring()}
+function chime(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=new AC();[660,880,660].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.12,ctx.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.22+.2);o.start(ctx.currentTime+i*.22);o.stop(ctx.currentTime+i*.22+.22)})}catch(e){}}
+function confetti(){try{var cv=$("#confetti"),card=cv.parentElement;cv.width=card.clientWidth;cv.height=card.clientHeight;var ctx=cv.getContext("2d");if(!ctx)return;var cols=["#e8a33d","#c05a2e","#faf3e7","#a9712f"];var parts=[];for(var i=0;i<90;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,c:cols[i%4],r:Math.random()*Math.PI});var t0=Date.now();(function frame(){ctx.clearRect(0,0,cv.width,cv.height);parts.forEach(function(p){p.y+=p.vy;p.x+=p.vx;p.r+=.05;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()});if(Date.now()-t0<2600)requestAnimationFrame(frame);else ctx.clearRect(0,0,cv.width,cv.height)})()}catch(e){}}
+function render(){
+  var team=S.teams[S.turn];
+  $("#turnText").textContent=S.over?("Match over — "+team.name+" took it"):(team.name+", you are up");
+  $("#themeChip").textContent=S.theme===0?"Open round — any song counts":("Theme: "+THEMES[S.theme].name);
+  var bl=$("#bigLetter");if(bl.textContent!==S.letter){bl.textContent=S.letter;bl.classList.remove("pop");void bl.offsetWidth;bl.classList.add("pop")}
+  $("#pods").innerHTML=S.teams.map(function(t,i){
+    var lead=S.teams.every(function(o){return t.score>=o.score})&&t.score>0;
+    return '<div class="pod'+(i===S.turn&&!S.over?" active":"")+'"><div class="podName">'+esc(t.name)+'</div><div class="podScore">'+t.score+'</div><div class="podTag">'+(i===S.turn&&!S.over?"In the spotlight":(lead?"Leading":"Waiting"))+" · target "+S.target+"</div></div>";
+  }).join("");
+  $("#logList").innerHTML=S.log.slice().reverse().map(function(e){return "<li><span>"+esc(e.text)+"</span><b>"+esc(e.tag)+"</b></li>"}).join("");
+  $("#logEmpty").style.display=S.log.length?"none":"block";
+  $("#winnerBanner").hidden=!S.over;
+  if(S.over)$("#winnerText").textContent=S.teams[S.turn].name+" wins the night";
+  $("#statMatches").textContent=S.matchesWon;
+  $$("#teamCountSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.n===S.teams.length)});
+  $$("#timerSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.s===S.timerSecs)});
