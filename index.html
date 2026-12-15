@@ -437,3 +437,43 @@ function passTurn(){
   var team=S.teams[S.turn];
   S.log.push({text:team.name+" passed on "+S.letter,tag:"pass"});
   S.passStreak+=1;
+  if(S.passStreak>=S.teams.length){
+    S.passStreak=0;var old=S.letter;S.letter=randomLetter(old);
+    S.log.push({text:"Every team passed on "+old+" — fresh letter spun",tag:S.letter});
+    nextTurn();render();
+    msg("Nobody could sing from "+old+", so the disc spun to "+S.letter+". "+S.teams[S.turn].name+", you are up.");
+    return;
+  }
+  nextTurn();render();
+  msg(team.name+" passes. Same letter "+S.letter+" — "+S.teams[S.turn].name+", can you do better?");
+}
+function randomLetter(exclude){
+  var pool="ABCDEFGHIJKLMNOPQRSTUVWYZ".split("").filter(function(l){return l!==exclude});
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function spin(){
+  if(S.over){msg("This match is over. Tap Rematch to play again.");return}
+  snapshot();
+  var old=S.letter,target=randomLetter(old),ticks=0;
+  stopTimer();
+  var iv=setInterval(function(){
+    ticks+=1;$("#bigLetter").textContent=randomLetter("");
+    if(ticks>=10){clearInterval(iv);S.letter=target;S.passStreak=0;hintUsed=false;$("#hintBox").hidden=true;pendingAccept="";
+      S.log.push({text:"Letter spun "+old+" → "+target+" for "+S.teams[S.turn].name,tag:"spin"});
+      resetTimer();render();
+      msg("The disc lands on "+target+". "+S.teams[S.turn].name+", sing from "+target+" — clock is yours to start.");
+    }
+  },80);
+}
+function hint(){
+  var songs=BANK[S.letter]||[];
+  if(!songs.length)return;
+  var s=songs[hintIdx%songs.length];hintIdx+=1;hintUsed=true;
+  var box=$("#hintBox");box.hidden=false;
+  box.textContent=S.letter==="X"?"Free letter — any song counts. Pick the family favourite.":("Try: “"+s+"” — tap Hint again for another. This song will score 5 instead of 10.");
+  render();
+}
+function undo(){
+  var prev=undoStack.pop();
+  if(!prev){msg("Nothing to undo yet.");return}
+  var p=JSON.parse(prev);S.teams=p.teams;S.turn=p.turn;S.letter=p.letter;S.log=p.log;S.passStreak=p.passStreak;S.over=p.over;
