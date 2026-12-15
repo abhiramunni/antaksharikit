@@ -237,3 +237,43 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 46px;colo
           <button type="button" data-n="2">2 teams</button>
           <button type="button" data-n="3">3 teams</button>
           <button type="button" data-n="4">4 teams</button>
+        </div>
+        <label class="f">Team names</label>
+        <div class="teamInputs" id="teamInputs"></div>
+        <label class="f">Thinking time per turn</label>
+        <div class="seg" id="timerSeg">
+          <button type="button" data-s="30">30 seconds</button>
+          <button type="button" data-s="45">45 seconds</button>
+          <button type="button" data-s="60">60 seconds</button>
+          <button type="button" data-s="90">90 seconds</button>
+        </div>
+        <label class="f">First to this score wins</label>
+        <div class="seg" id="targetSeg">
+          <button type="button" data-t="50">50 points</button>
+          <button type="button" data-t="100">100 points</button>
+          <button type="button" data-t="150">150 points</button>
+        </div>
+        <div class="footBtns">
+          <button class="btn small" id="newMatchBtn" type="button">Start a fresh match</button>
+          <button class="btn small ghost" id="copyBtn" type="button">Copy score summary</button>
+        </div>
+        <p class="helper" id="copyMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Match log</h3>
+        <p class="helper">Every song, pass and spin, in order. Settle the “we already sang that” debate here.</p>
+        <ul class="logList" id="logList"></ul>
+        <p class="emptyNote" id="logEmpty">No songs yet. The first team sings from the letter on the disc — any song starting with it counts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bank">
+    <p class="kicker">Song bank</p>
+    <h2>Stuck on a letter? Peek here</h2>
+    <p class="lede">Three well-known starter songs for every letter. Tap a letter to see them. Peeking during your turn is what the Hint button is for — it halves the points, fairly.</p>
+    <div class="letterGrid" id="letterGrid"></div>
+    <div class="card" id="bankBox">
+      <h3 id="bankTitle">Songs starting with M</h3>
+      <ul id="bankList"></ul>
+      <p class="helper" style="margin-top:10px">These are only starters. Any real song in any language your group agrees on counts — Hindi, Malayalam, Tamil, English, your grandmother's favourite.</p>
