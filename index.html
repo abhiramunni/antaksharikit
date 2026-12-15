@@ -517,3 +517,43 @@ function init(){
   $$("#themeGrid .themeCard").forEach(function(c){c.addEventListener("click",function(){
     var i=+c.dataset.i;S.theme=(S.theme===i&&i!==0)?0:i;render();
     msg(S.theme===0?"Open round — any song counts.":("Theme round: "+THEMES[S.theme].name+". Letter rule still applies."));
+    var st=$("#stage");if(st.scrollIntoView)try{st.scrollIntoView({behavior:"smooth"})}catch(e){}
+  })});
+  $("#guideList").innerHTML=GUIDES.map(function(g,i){return '<div class="guide"><button type="button" data-i="'+i+'"><span>'+esc(g[0])+'</span><span aria-hidden="true">+</span></button><div class="gBody" hidden>'+esc(g[1])+"</div></div>"}).join("");
+  $$("#guideList .guide button").forEach(function(b){b.addEventListener("click",function(){
+    var body=b.nextElementSibling,open=!body.hidden;
+    $$("#guideList .gBody").forEach(function(x){x.hidden=true});
+    $$("#guideList .guide button span:last-child").forEach(function(x){x.textContent="+"});
+    body.hidden=open;b.querySelector("span:last-child").textContent=open?"+":"–";
+  })});
+  renderTeamInputs();resetTimer();render();
+  if(S.log.length)msg("Welcome back — match restored. "+S.teams[S.turn].name+" to sing from "+S.letter+".");
+  $("#sangBtn").addEventListener("click",sangIt);
+  $("#songInput").addEventListener("keydown",function(e){if(e.key==="Enter")sangIt()});
+  $("#passBtn").addEventListener("click",passTurn);
+  $("#spinBtn").addEventListener("click",spin);
+  $("#hintBtn").addEventListener("click",hint);
+  $("#undoBtn").addEventListener("click",undo);
+  $("#timerBtn").addEventListener("click",function(){
+    if(timerId){stopTimer();msg("Clock paused at "+fmt(timeLeft)+".");return}
+    if(timeLeft<=0)timeLeft=S.timerSecs;
+    $("#timerBtn").textContent="Pause clock";
+    timerId=setInterval(function(){
+      timeLeft-=1;ring();
+      if(timeLeft<=0){stopTimer();chime();msg("Time up for "+S.teams[S.turn].name+" on "+S.letter+"! Sing now, pass, or take a hint — host decides.")}
+    },1000);
+    ring();
+  });
+  $$("#teamCountSeg button").forEach(function(b){b.addEventListener("click",function(){
+    var n=+b.dataset.n,extra=["Team Sur","Team Taal","Team Raag","Team Lay"];
+    while(S.teams.length<n)S.teams.push({name:extra[S.teams.length],score:0});
+    S.teams=S.teams.slice(0,n);if(S.turn>=n)S.turn=0;
+    renderTeamInputs();render();
+    msg(n+" teams on stage. Scores kept — start a fresh match if you want a clean slate.");
+  })});
+  $$("#timerSeg button").forEach(function(b){b.addEventListener("click",function(){S.timerSecs=+b.dataset.s;resetTimer();render();msg("Thinking time set to "+S.timerSecs+" seconds per turn.")})});
+  $$("#targetSeg button").forEach(function(b){b.addEventListener("click",function(){S.target=+b.dataset.t;render();msg("First team to "+S.target+" points wins the night.")})});
+  $("#newMatchBtn").addEventListener("click",function(){freshMatch(true)});
+  $("#rematchBtn").addEventListener("click",function(){freshMatch(true)});
+  $("#copyBtn").addEventListener("click",function(){
+    var lines=["AntakshariKit score summary","Theme: "+THEMES[S.theme].name+" · Target: "+S.target];
