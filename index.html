@@ -477,3 +477,43 @@ function undo(){
   var prev=undoStack.pop();
   if(!prev){msg("Nothing to undo yet.");return}
   var p=JSON.parse(prev);S.teams=p.teams;S.turn=p.turn;S.letter=p.letter;S.log=p.log;S.passStreak=p.passStreak;S.over=p.over;
+  hintUsed=false;pendingAccept="";$("#hintBox").hidden=true;$("#songInput").value="";
+  renderTeamInputs();resetTimer();render();
+  msg("Undone. "+S.teams[S.turn].name+" to sing from "+S.letter+".");
+}
+function freshMatch(keepNames){
+  var names=keepNames?S.teams.map(function(t){return t.name}):DEFAULTS.teams.map(function(t){return t.name});
+  S.teams=names.map(function(n){return{name:n,score:0}});
+  S.turn=0;S.letter=randomLetter("");S.log=[];S.passStreak=0;S.over=false;undoStack=[];
+  hintUsed=false;pendingAccept="";$("#hintBox").hidden=true;$("#songInput").value="";
+  renderTeamInputs();resetTimer();render();
+  msg("Fresh match. "+S.teams[0].name+" opens from "+S.letter+" — start the clock when ready.");
+}
+function showBank(letter){
+  $$("#letterGrid button").forEach(function(b){b.classList.toggle("on",b.dataset.l===letter)});
+  $("#bankTitle").textContent="Songs starting with "+letter;
+  $("#bankList").innerHTML=(BANK[letter]||[]).map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
+}
+var COACH=[
+["Tip 1 of 3 — The disc is the boss","The big letter is what the spotlight team must sing from. Type the song they sang and tap Sang it — the song's last letter becomes the next team's problem."],
+["Tip 2 of 3 — Fair clock, kind hints","Start the clock when the team is ready; everyone gets the same time. Stuck teams can take a Hint — the song still counts, for 5 points instead of 10."],
+["Tip 3 of 3 — Spice it up","Theme rounds below switch the whole match to Old Gold, Rain songs, Malayalam favourites and more. Scores save on this device, so refresh freely."]];
+var coachI=0;
+function showCoach(){
+  $("#coachTitle").textContent=COACH[coachI][0];
+  $("#coachText").textContent=COACH[coachI][1];
+  $$("#coachDots i").forEach(function(d,i){d.classList.toggle("on",i===coachI)});
+  $("#coachNext").textContent=coachI===2?"Start playing":"Next tip";
+}
+function endCoach(){S.coachSeen=true;save();$("#coach").hidden=true}
+function init(){
+  var total=Object.keys(BANK).reduce(function(a,k){return a+BANK[k].length},0);
+  $("#statSongs").textContent=total;
+  $("#statThemes").textContent=THEMES.length-1;
+  $("#letterGrid").innerHTML=Object.keys(BANK).map(function(l){return '<button type="button" data-l="'+l+'" aria-label="Songs starting with '+l+'">'+l+"</button>"}).join("");
+  $$("#letterGrid button").forEach(function(b){b.addEventListener("click",function(){showBank(b.dataset.l)})});
+  showBank("M");
+  $("#themeGrid").innerHTML=THEMES.map(function(t,i){return '<button type="button" class="themeCard" data-i="'+i+'"><h3>'+esc(t.name)+"</h3><p>"+esc(t.desc)+'</p><p class="ex">'+esc(t.ex)+"</p></button>"}).join("");
+  $$("#themeGrid .themeCard").forEach(function(c){c.addEventListener("click",function(){
+    var i=+c.dataset.i;S.theme=(S.theme===i&&i!==0)?0:i;render();
+    msg(S.theme===0?"Open round — any song counts.":("Theme round: "+THEMES[S.theme].name+". Letter rule still applies."));
