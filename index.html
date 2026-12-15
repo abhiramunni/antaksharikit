@@ -397,3 +397,43 @@ function render(){
   $("#statMatches").textContent=S.matchesWon;
   $$("#teamCountSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.n===S.teams.length)});
   $$("#timerSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.s===S.timerSecs)});
+  $$("#targetSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.t===S.target)});
+  $$("#themeGrid .themeCard").forEach(function(c,i){c.classList.toggle("on",i===S.theme)});
+  $("#sangBtn").textContent=hintUsed?"Sang it! +5 (hint used)":"Sang it! +10";
+  save();
+}
+function renderTeamInputs(){
+  $("#teamInputs").innerHTML=S.teams.map(function(t,i){return '<input type="text" maxlength="24" data-i="'+i+'" value="'+esc(t.name)+'" aria-label="Team '+(i+1)+' name">'}).join("");
+  $$("#teamInputs input").forEach(function(inp){inp.addEventListener("input",function(){S.teams[+inp.dataset.i].name=inp.value.trim()||("Team "+(+inp.dataset.i+1));render()})});
+}
+function nextTurn(){S.turn=(S.turn+1)%S.teams.length;hintUsed=false;hintIdx=0;pendingAccept="";$("#hintBox").hidden=true;$("#songInput").value="";resetTimer()}
+function sangIt(){
+  if(S.over){msg("This match is over. Tap Rematch to play again.");return}
+  var song=$("#songInput").value.trim();
+  if(!song){msg("Type the song they sang first — the last letter decides the next challenge.");$("#songInput").focus();return}
+  var letters=song.replace(/[^A-Za-z]/g,"");
+  if(!letters){msg("That does not look like a song name. Try the title in English letters.");return}
+  var first=letters.charAt(0).toUpperCase(),last=letters.charAt(letters.length-1).toUpperCase();
+  if(S.letter!=="X"&&first!==S.letter&&pendingAccept!==song){
+    pendingAccept=song;
+    msg("Wait — “"+song+"” starts with "+first+", but the disc says "+S.letter+". Sing one starting with "+S.letter+", or tap Sang it again if the host accepts it.");
+    return;
+  }
+  snapshot();
+  var pts=hintUsed?5:10,team=S.teams[S.turn];
+  team.score+=pts;S.passStreak=0;
+  S.log.push({text:team.name+" sang “"+song+"” ("+S.letter+" → "+last+")",tag:"+"+pts});
+  if(team.score>=S.target){
+    S.over=true;S.matchesWon+=1;stopTimer();render();confetti();chime();
+    msg(team.name+" reached "+team.score+" points. Match over — losers make the chai.");
+    return;
+  }
+  var singer=team.name;S.letter=last;nextTurn();render();
+  msg(singer+" scores "+pts+". Now "+S.teams[S.turn].name+" must sing from "+last+".");
+}
+function passTurn(){
+  if(S.over){msg("This match is over. Tap Rematch to play again.");return}
+  snapshot();
+  var team=S.teams[S.turn];
+  S.log.push({text:team.name+" passed on "+S.letter,tag:"pass"});
+  S.passStreak+=1;
