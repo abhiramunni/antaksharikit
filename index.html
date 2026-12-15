@@ -117,3 +117,43 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-t
 .logList li{padding:9px 4px;border-bottom:1px dashed var(--line);font-size:14.5px;display:flex;justify-content:space-between;gap:10px}
 .logList li b{color:var(--terra);white-space:nowrap}
 .emptyNote{color:var(--muted);font-size:14.5px;padding:14px 0}
+/* letter bank */
+.letterGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:9px;margin-top:20px}
+.letterGrid button{aspect-ratio:1;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-family:Fraunces,serif;font-size:22px;font-weight:900;color:var(--ink);transition:all .15s}
+.letterGrid button:hover{border-color:var(--amber);transform:translateY(-2px)}
+.letterGrid button.on{background:var(--terra);color:#fff7ea;border-color:var(--terra)}
+#bankBox{margin-top:18px}
+#bankBox ul{list-style:none;margin-top:8px}
+#bankBox li{padding:8px 0;border-bottom:1px dashed var(--line);font-weight:600}
+/* themes */
+.themeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.themeCard{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;transition:all .18s;color:var(--ink)}
+.themeCard:hover{transform:translateY(-3px);border-color:var(--amber)}
+.themeCard.on{border-color:var(--terra);background:#fdf0dd;box-shadow:var(--shadow)}
+.themeCard h3{font-size:20px;margin-bottom:6px}
+.themeCard p{font-size:14px;color:var(--muted)}
+.themeCard .ex{margin-top:10px;font-size:13px;font-weight:700;color:var(--terra)}
+/* guides */
+.guide{border:1px solid var(--line);background:var(--card);border-radius:18px;margin-top:12px;overflow:hidden}
+.guide button{width:100%;text-align:left;background:none;border:none;padding:17px 20px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.guide .gBody{padding:0 20px 18px;color:var(--muted);font-size:15px}
+.guide .gBody[hidden]{display:none}
+.flatWrap{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-top:22px;position:relative;min-height:280px}
+.flatlayImg{width:100%;height:340px;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+.flatCap{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(180deg,transparent,rgba(29,16,7,.85));color:#faf3e7}
+.flatCap b{font-family:Fraunces,serif;font-size:24px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:14px}
+.footBtns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+/* coach */
+#coach{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:80;width:min(480px,calc(100vw - 32px));background:var(--stage);color:#faf3e7;border-radius:22px;padding:20px 22px;box-shadow:0 24px 50px rgba(29,16,7,.45)}
+#coach[hidden]{display:none}
+#coachTitle{font-family:Fraunces,serif;font-size:20px;font-weight:900}
+#coachText{color:#f0dcba;font-size:14.5px;margin:6px 0 14px}
+.coachRow{display:flex;align-items:center;justify-content:space-between}
+#coachDots{display:flex;gap:7px}
+#coachDots i{width:9px;height:9px;border-radius:50%;background:rgba(250,243,231,.3)}
+#coachDots i.on{background:var(--amber)}
+@media(prefers-reduced-motion:reduce){.heroImg,.flatlayImg,.bulbRow i,.stageBulbs i{animation:none}}
+</style>
+</head>
+<body>
