@@ -557,3 +557,33 @@ function init(){
   $("#rematchBtn").addEventListener("click",function(){freshMatch(true)});
   $("#copyBtn").addEventListener("click",function(){
     var lines=["AntakshariKit score summary","Theme: "+THEMES[S.theme].name+" · Target: "+S.target];
+    S.teams.forEach(function(t){lines.push(t.name+": "+t.score+" points")});
+    lines.push(S.over?("Winner: "+S.teams[S.turn].name):("Next: "+S.teams[S.turn].name+" sings from "+S.letter));
+    if(S.log.length){lines.push("Songs:");S.log.forEach(function(e){lines.push("- "+e.text+" ("+e.tag+")")})}
+    var text=lines.join("\n");
+    function done(){$("#copyMsg").textContent="Copied — paste it into the family group chat."}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){$("#copyMsg").textContent=text})}
+    else{$("#copyMsg").textContent=text}
+  });
+  var eraseArmed=false;
+  $("#eraseBtn").addEventListener("click",function(){
+    if(!eraseArmed){eraseArmed=true;$("#eraseBtn").textContent="Tap again to erase everything";$("#eraseMsg").textContent="This removes team names, scores, the log and your win count from this device.";return}
+    try{localStorage.removeItem(KEY)}catch(e){}
+    S=JSON.parse(JSON.stringify(DEFAULTS));undoStack=[];hintUsed=false;
+    renderTeamInputs();resetTimer();render();showBank("M");
+    $("#eraseBtn").textContent="Erase everything saved";eraseArmed=false;
+    $("#eraseMsg").textContent="Erased. Fresh stage, fresh teams — Team Sur opens from M.";
+    msg("Everything erased. Team Sur, you are up — sing from M.");
+  });
+  $("#coachNext").addEventListener("click",function(){if(coachI<2){coachI+=1;showCoach()}else endCoach()});
+  $("#coachSkip").addEventListener("click",endCoach);
+  var intro=$("#intro"),quick=S.seen;
+  function hideIntro(){intro.classList.add("hide");if(!S.coachSeen){$("#coach").hidden=false;showCoach()}}
+  intro.addEventListener("click",hideIntro);
+  setTimeout(hideIntro,quick?900:3800);
+  S.seen=true;save();
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
