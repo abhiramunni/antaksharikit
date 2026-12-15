@@ -317,3 +317,43 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 46px;colo
       <button class="btn small ghost" id="coachSkip" type="button" style="color:#faf3e7;border-color:rgba(250,243,231,.5)">Skip</button>
       <button class="btn small" id="coachNext" type="button">Next tip</button>
     </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.from(document.querySelectorAll(s))};
+var BANK={
+A:["Aaj Phir Jeene Ki Tamanna Hai","Aane Wala Pal","Ae Dil Hai Mushkil"],
+B:["Baharon Phool Barsao","Bheegi Bheegi Raaton Mein","Bole Chudiyan"],
+C:["Chalte Chalte","Chand Sifarish","Chura Liya Hai Tumne"],
+D:["Dil Diyan Gallan","Deewana Hua Badal","Dard-e-Disco"],
+E:["Ek Ladki Ko Dekha","Ek Pyaar Ka Naghma Hai","Ehsaan Tera Hoga"],
+F:["Falak Tak Chal","Fevicol Se","First Class"],
+G:["Gulabi Aankhen","Gaata Rahe Mera Dil","Gerua"],
+H:["Humein Tumse Pyaar Kitna","Hawa Hawai","Humma Humma"],
+I:["Ishq Wala Love","Ik Vaari Aa","In Dino"],
+J:["Jai Ho","Jeene Laga Hoon","Jashn-e-Bahaara"],
+K:["Kabira","Kal Ho Naa Ho","Kajra Re"],
+L:["Lag Jaa Gale","Luka Chuppi","London Thumakda"],
+M:["Mere Sapno Ki Rani","Main Hoon Na","Moh Moh Ke Dhaage"],
+N:["Naina","Neele Neele Ambar Par","Nachde Ne Saare"],
+O:["O Saathi Re","O Re Piya","Om Shanti Om"],
+P:["Pehla Nasha","Pyaar Hua Ikraar Hua","Pal Pal Dil Ke Paas"],
+Q:["Qayamat Qayamat","Qismat","Qaafirana"],
+R:["Raataan Lambiyan","Roop Tera Mastana","Ruk Ja O Dil Deewane"],
+S:["Senorita","Sawan Aaya Hai","Suraj Hua Maddham"],
+T:["Tum Hi Ho","Tujhe Dekha To","Tere Bina"],
+U:["Udd Jaa Kaale Kaawan","Uff Teri Adaa","Ude Dil Befikre"],
+V:["Vaaste","Ve Maahi","Vande Mataram"],
+W:["Woh Lamhe","Waada Raha","Wada Karo Nahin Chhodoge"],
+X:["X is a free letter — sing any song you like"],
+Y:["Yaad Aa Raha Hai","Yeh Dosti","Yeh Shaam Mastani"],
+Z:["Zindagi Ek Safar","Zara Zara","Zaroorat"]};
+var THEMES=[
+{name:"Open round",desc:"Any song, any language, any era. The classic family rule.",ex:"Best for mixed-age groups"},
+{name:"Old Gold",desc:"Only songs from before 1990. Grandparents suddenly become the most dangerous players in the room.",ex:"Think Kishore, Rafi, Lata, Yesudas"},
+{name:"Rain & Monsoon",desc:"Every song must mention rain, clouds, saawan or getting drenched.",ex:"Sawan Aaya Hai, Bheegi Bheegi Raaton Mein"},
+{name:"Love Songs",desc:"Romance only — first love, lost love, or love that refuses to leave.",ex:"Tum Hi Ho, Lag Jaa Gale, Kabira"},
+{name:"Dance Floor",desc:"If nobody can dance to it, it does not count. Clapping is mandatory.",ex:"Bole Chudiyan, London Thumakda, Jai Ho"},
